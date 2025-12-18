@@ -1,0 +1,337 @@
+{
+  "categories": {
+    "Sciences": [
+      {
+        "question": "Quelle est la formule chimique de l'eau ?",
+        "options": [
+          "H2O",
+          "CO2",
+          "NaCl",
+          "O2"
+        ],
+        "answer": 0,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Combien de planètes composent le système solaire ?",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "answer": 1,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Quel est l'élément chimique le plus abondant dans l'univers ?",
+        "options": [
+          "Oxygène",
+          "Carbone",
+          "Hydrogène",
+          "Hélium"
+        ],
+        "answer": 2,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Quelle est la vitesse de la lumière approximative ?",
+        "options": [
+          "300 000 km/s",
+          "150 000 km/s",
+          "500 000 km/s",
+          "1 000 000 km/s"
+        ],
+        "answer": 0,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Quel organe produit l'insuline ?",
+        "options": [
+          "Foie",
+          "Pancréas",
+          "Rein",
+          "Estomac"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      }
+    ],
+    "Histoire": [
+      {
+        "question": "En quelle année a eu lieu la Révolution française ?",
+        "options": [
+          "1789",
+          "1776",
+          "1815",
+          "1848"
+        ],
+        "answer": 0,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Qui a découvert l'Amérique en 1492 ?",
+        "options": [
+          "Vasco de Gama",
+          "Christophe Colomb",
+          "Marco Polo",
+          "Magellan"
+        ],
+        "answer": 1,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Quelle était la capitale de l'Empire byzantin ?",
+        "options": [
+          "Rome",
+          "Athènes",
+          "Constantinople",
+          "Alexandrie"
+        ],
+        "answer": 2,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "En quelle année la Première Guerre mondiale a-t-elle commencé ?",
+        "options": [
+          "1912",
+          "1914",
+          "1916",
+          "1918"
+        ],
+        "answer": 1,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Qui était le premier empereur de Rome ?",
+        "options": [
+          "Jules César",
+          "Auguste",
+          "Néron",
+          "Caligula"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      }
+    ],
+    "Géographie": [
+      {
+        "question": "Quelle est la capitale de l'Australie ?",
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Canberra",
+          "Perth"
+        ],
+        "answer": 2,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Quel est le plus long fleuve du monde ?",
+        "options": [
+          "Amazone",
+          "Nil",
+          "Mississippi",
+          "Yangtsé"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Combien de continents y a-t-il sur Terre ?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 2,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Quel pays a la plus grande superficie ?",
+        "options": [
+          "Canada",
+          "Chine",
+          "États-Unis",
+          "Russie"
+        ],
+        "answer": 3,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Quelle est la plus haute montagne du monde ?",
+        "options": [
+          "K2",
+          "Mont Everest",
+          "Kangchenjunga",
+          "Mont Blanc"
+        ],
+        "answer": 1,
+        "difficulty": "facile"
+      }
+    ],
+    "Culture Générale": [
+      {
+        "question": "Combien de touches a un piano standard ?",
+        "options": [
+          "76",
+          "88",
+          "92",
+          "100"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Quelle est la langue la plus parlée dans le monde ?",
+        "options": [
+          "Anglais",
+          "Espagnol",
+          "Mandarin",
+          "Hindi"
+        ],
+        "answer": 2,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Qui a peint La Joconde ?",
+        "options": [
+          "Michel-Ange",
+          "Léonard de Vinci",
+          "Raphaël",
+          "Botticelli"
+        ],
+        "answer": 1,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Combien de joueurs composent une équipe de football ?",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "answer": 2,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Quel est le symbole chimique de l'or ?",
+        "options": [
+          "Ag",
+          "Au",
+          "Fe",
+          "Cu"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      }
+    ],
+    "Informatique": [
+      {
+        "question": "Que signifie CPU ?",
+        "options": [
+          "Central Processing Unit",
+          "Computer Personal Unit",
+          "Central Program Unit",
+          "Core Processing Unit"
+        ],
+        "answer": 0,
+        "difficulty": "facile"
+      },
+      {
+        "question": "En quelle année a été créé Python ?",
+        "options": [
+          "1989",
+          "1991",
+          "1995",
+          "2000"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "Quel langage est principalement utilisé pour le web côté client ?",
+        "options": [
+          "Python",
+          "Java",
+          "JavaScript",
+          "C++"
+        ],
+        "answer": 2,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Combien de bits dans un octet ?",
+        "options": [
+          "4",
+          "8",
+          "16",
+          "32"
+        ],
+        "answer": 1,
+        "difficulty": "facile"
+      },
+      {
+        "question": "Qui est considéré comme le père de l'informatique ?",
+        "options": [
+          "Bill Gates",
+          "Alan Turing",
+          "Steve Jobs",
+          "Tim Berners-Lee"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "python",
+        "options": [
+          "program",
+          "longage",
+          "df,vùlks ùlz,fùiff",
+          "fozefjok"
+        ],
+        "answer": 2,
+        "difficulty": "moyen"
+      }
+    ],
+    "Test": [
+      {
+        "question": "python",
+        "options": [
+          "vhgk",
+          "vhkg",
+          "hblkjhoiuhg",
+          "uhi"
+        ],
+        "answer": 2,
+        "difficulty": "moyen"
+      },
+      {
+        "question": "html",
+        "options": [
+          "doiejf",
+          "nzieufkj",
+          "dijeiucjzn",
+          "cjkn"
+        ],
+        "answer": 1,
+        "difficulty": "moyen"
+      }
+    ],
+    "python": [
+      {
+        "question": "python",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 3,
+        "difficulty": "moyen"
+      }
+    ]
+  }
+}

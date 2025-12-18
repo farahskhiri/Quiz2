@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interactif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 30px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .category-btn {
+            padding: 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover, .category-btn.selected {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+            transform: scale(1.05);
+        }
+
+        .category-btn .count {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .options-group {
+            margin: 20px 0;
+        }
+
+        .options-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .options-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover, .option-btn.selected {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-info {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        .timer.warning {
+            background: #f5576c;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .answer-btn {
+            padding: 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            color: white;
+        }
+
+        .answer-btn:nth-child(1) { background: #e21b3c; }
+        .answer-btn:nth-child(2) { background: #1368ce; }
+        .answer-btn:nth-child(3) { background: #d89e00; }
+        .answer-btn:nth-child(4) { background: #26890c; }
+
+        .answer-btn:hover {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .answer-btn.correct {
+            background: #26890c !important;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .answer-btn.incorrect {
+            background: #e21b3c !important;
+            opacity: 0.6;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .feedback {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: rgba(38, 137, 12, 0.5);
+        }
+
+        .feedback.incorrect {
+            background: rgba(226, 27, 60, 0.5);
+        }
+
+        .score-display {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .percentage {
+            font-size: 2rem;
+            margin-top: 10px;
+        }
+
+        .result-message {
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: white;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .leaderboard-table th {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .rank-1 { color: #ffd700; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+
+        .error-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .error-question {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .error-answer {
+            display: flex;
+            gap: 20px;
+            font-size: 0.95rem;
+        }
+
+        .your-answer {
+            color: #ff6b6b;
+        }
+
+        .correct-answer {
+            color: #51cf66;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .nav-buttons .btn {
+            flex: 1;
+        }
+
+        .emoji {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+        }
+
+        .input-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-group textarea:focus {
+            outline: none;
+            border-color: white;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+        }
+
+        .form-select option {
+            background: #667eea;
+            color: white;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: white;
+        }
+
+        .option-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .option-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .option-input:focus {
+            outline: none;
+            border-color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #26890c 0%, #51cf66 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="menu-screen" class="screen active">
+            <div class="card">
+                <h1>Quiz Interactif</h1>
+                <p class="subtitle">Testez vos connaissances de maniere ludique !</p>
+                <button class="btn btn-primary" onclick="showScreen('setup-screen')">Demarrer un Quiz</button>
+                <button class="btn btn-secondary" onclick="showAddQuestion()">Ajouter des Questions</button>
+                <button class="btn btn-secondary" onclick="showLeaderboard()">Voir le Classement</button>
+            </div>
+        </div>
+
+        <div id="setup-screen" class="screen">
+            <div class="card">
+                <h2>Configuration du Quiz</h2>
+                
+                <div class="options-group">
+                    <label>Choisissez une categorie :</label>
+                    <div id="category-grid" class="category-grid"></div>
+                </div>
+
+                <div class="options-group">
+                    <label>Nombre de questions :</label>
+                    <div class="options-row">
+                        <button class="option-btn" data-count="5" onclick="selectCount(5)">5</button>
+                        <button class="option-btn selected" data-count="10" onclick="selectCount(10)">10</button>
+                        <button class="option-btn" data-count="15" onclick="selectCount(15)">15</button>
+                        <button class="option-btn" data-count="all" onclick="selectCount('all')">Toutes</button>
+                    </div>
+                </div>
+
+                <div class="options-group">
+                    <label>Timer par question :</label>
+                    <div class="options-row">
+                        <button class="option-btn" data-timer="0" onclick="selectTimer(0)">Aucun</button>
+                        <button class="option-btn" data-timer="10" onclick="selectTimer(10)">10s</button>
+                        <button class="option-btn selected" data-timer="15" onclick="selectTimer(15)">15s</button>
+                        <button class="option-btn" data-timer="30" onclick="selectTimer(30)">30s</button>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showScreen('menu-screen')">Retour</button>
+                    <button class="btn btn-primary" onclick="startQuiz()">Commencer</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="card">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                
+                <div class="question-header">
+                    <div class="question-info">
+                        Question <span id="current-q">1</span>/<span id="total-q">10</span>
+                        <br><span id="category-label"></span>
+                    </div>
+                    <div id="timer" class="timer" style="display: none;">15</div>
+                </div>
+
+                <div id="question-text" class="question-text"></div>
+
+                <div id="answers" class="answer-grid"></div>
+
+                <div id="feedback" class="feedback" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div id="results-screen" class="screen">
+            <div class="card">
+                <div class="emoji" id="result-emoji"></div>
+                <h2>Quiz Termine !</h2>
+                
+                <div class="score-display">
+                    <div class="score-number"><span id="final-score">0</span>/<span id="final-total">10</span></div>
+                    <div class="score-label">Bonnes reponses</div>
+                    <div class="percentage" id="percentage">0%</div>
+                </div>
+
+                <div class="result-message" id="result-message"></div>
+
+                <div class="input-group">
+                    <input type="text" id="player-name" placeholder="Entrez votre nom pour le classement" maxlength="20">
+                </div>
+
+                <button class="btn btn-primary" onclick="saveScore()">Enregistrer le Score</button>
+                <button class="btn btn-secondary" onclick="showErrors()" id="show-errors-btn" style="display: none;">Revoir les Erreurs</button>
+                <button class="btn btn-secondary" onclick="showScreen('menu-screen')">Menu Principal</button>
+            </div>
+        </div>
+
+        <div id="errors-screen" class="screen">
+            <div class="card">
+                <h2>Revision des Erreurs</h2>
+                <div id="errors-list"></div>
+                <button class="btn btn-secondary" onclick="showScreen('results-screen')">Retour aux Resultats</button>
+                <button class="btn btn-primary" onclick="showScreen('menu-screen')">Menu Principal</button>
+            </div>
+        </div>
+
+        <div id="leaderboard-screen" class="screen">
+            <div class="card">
+                <h2>Classement</h2>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Nom</th>
+                            <th>Score</th>
+                            <th>%</th>
+                            <th>Categorie</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+                <button class="btn btn-secondary" onclick="showScreen('menu-screen')">Retour</button>
+            </div>
+        </div>
+
+        <div id="add-question-screen" class="screen">
+            <div class="card">
+                <h2>Ajouter une Question</h2>
+                
+                <div class="input-group">
+                    <label>Categorie :</label>
+                    <select id="new-category" class="form-select">
+                        <option value="">Choisir ou creer...</option>
+                    </select>
+                    <input type="text" id="new-category-custom" placeholder="Ou creer une nouvelle categorie" style="margin-top: 10px;">
+                </div>
+
+                <div class="input-group">
+                    <label>Question :</label>
+                    <textarea id="new-question" placeholder="Entrez votre question" rows="3"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Options (4 reponses) :</label>
+                    <input type="text" id="option-0" placeholder="Option 1" class="option-input">
+                    <input type="text" id="option-1" placeholder="Option 2" class="option-input">
+                    <input type="text" id="option-2" placeholder="Option 3" class="option-input">
+                    <input type="text" id="option-3" placeholder="Option 4" class="option-input">
+                </div>
+
+                <div class="input-group">
+                    <label>Bonne reponse :</label>
+                    <div class="options-row">
+                        <button class="option-btn answer-select selected" data-answer="0" onclick="selectCorrectAnswer(0)">1</button>
+                        <button class="option-btn answer-select" data-answer="1" onclick="selectCorrectAnswer(1)">2</button>
+                        <button class="option-btn answer-select" data-answer="2" onclick="selectCorrectAnswer(2)">3</button>
+                        <button class="option-btn answer-select" data-answer="3" onclick="selectCorrectAnswer(3)">4</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Difficulte :</label>
+                    <div class="options-row">
+                        <button class="option-btn difficulty-select" data-difficulty="facile" onclick="selectDifficulty('facile')">Facile</button>
+                        <button class="option-btn difficulty-select selected" data-difficulty="moyen" onclick="selectDifficulty('moyen')">Moyen</button>
+                        <button class="option-btn difficulty-select" data-difficulty="difficile" onclick="selectDifficulty('difficile')">Difficile</button>
+                    </div>
+                </div>
+
+                <div id="add-feedback" class="feedback" style="display: none;"></div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showScreen('menu-screen')">Retour</button>
+                    <button class="btn btn-primary" onclick="submitQuestion()">Ajouter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let quizState = {
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            errors: [],
+            selectedCategory: 'all',
+            questionCount: 10,
+            timerSeconds: 15,
+            timerInterval: null
+        };
+
+        async function fetchCategories() {
+            const response = await fetch('/api/categories');
+            const categories = await response.json();
+            const grid = document.getElementById('category-grid');
+            
+            grid.innerHTML = `
+                <div class="category-btn selected" data-category="all" onclick="selectCategory('all')">
+                    <div>Toutes</div>
+                    <div class="count">${categories.reduce((sum, c) => sum + c.count, 0)} questions</div>
+                </div>
+            `;
+            
+            categories.forEach(cat => {
+                grid.innerHTML += `
+                    <div class="category-btn" data-category="${cat.name}" onclick="selectCategory('${cat.name}')">
+                        <div>${cat.name}</div>
+                        <div class="count">${cat.count} questions</div>
+                    </div>
+                `;
+            });
+        }
+
+        function selectCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-category="${category}"]`).classList.add('selected');
+            quizState.selectedCategory = category;
+        }
+
+        function selectCount(count) {
+            document.querySelectorAll('[data-count]').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-count="${count}"]`).classList.add('selected');
+            quizState.questionCount = count;
+        }
+
+        function selectTimer(seconds) {
+            document.querySelectorAll('[data-timer]').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-timer="${seconds}"]`).classList.add('selected');
+            quizState.timerSeconds = seconds;
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'setup-screen') {
+                fetchCategories();
+            }
+        }
+
+        async function startQuiz() {
+            const limit = quizState.questionCount === 'all' ? '' : quizState.questionCount;
+            const category = encodeURIComponent(quizState.selectedCategory);
+            
+            const url = `/api/questions?category=${category}${limit ? `&limit=${limit}` : ''}`;
+            const response = await fetch(url);
+            quizState.questions = await response.json();
+            
+            if (quizState.questions.length === 0) {
+                alert('Aucune question disponible !');
+                return;
+            }
+            
+            quizState.currentIndex = 0;
+            quizState.score = 0;
+            quizState.errors = [];
+            
+            document.getElementById('total-q').textContent = quizState.questions.length;
+            showScreen('quiz-screen');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const q = quizState.questions[quizState.currentIndex];
+            const progress = ((quizState.currentIndex) / quizState.questions.length) * 100;
+            
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            document.getElementById('current-q').textContent = quizState.currentIndex + 1;
+            document.getElementById('category-label').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('feedback').style.display = 'none';
+            
+            const answersDiv = document.getElementById('answers');
+            answersDiv.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(index);
+                answersDiv.appendChild(btn);
+            });
+            
+            if (quizState.timerSeconds > 0) {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            const timerEl = document.getElementById('timer');
+            timerEl.style.display = 'block';
+            let remaining = quizState.timerSeconds;
+            timerEl.textContent = remaining;
+            timerEl.classList.remove('warning');
+            
+            if (quizState.timerInterval) {
+                clearInterval(quizState.timerInterval);
+            }
+            
+            quizState.timerInterval = setInterval(() => {
+                remaining--;
+                timerEl.textContent = remaining;
+                
+                if (remaining <= 5) {
+                    timerEl.classList.add('warning');
+                }
+                
+                if (remaining <= 0) {
+                    clearInterval(quizState.timerInterval);
+                    timeUp();
+                }
+            }, 1000);
+        }
+
+        function timeUp() {
+            const q = quizState.questions[quizState.currentIndex];
+            
+            quizState.errors.push({
+                question: q.question,
+                yourAnswer: 'Temps ecoule',
+                correctAnswer: q.options[q.answer],
+                category: q.category
+            });
+            
+            showFeedback(false, q.answer);
+        }
+
+        function selectAnswer(index) {
+            if (quizState.timerInterval) {
+                clearInterval(quizState.timerInterval);
+            }
+            
+            const q = quizState.questions[quizState.currentIndex];
+            const isCorrect = index === q.answer;
+            
+            if (isCorrect) {
+                quizState.score++;
+            } else {
+                quizState.errors.push({
+                    question: q.question,
+                    yourAnswer: q.options[index],
+                    correctAnswer: q.options[q.answer],
+                    category: q.category
+                });
+            }
+            
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) {
+                    btn.classList.add('correct');
+                } else if (i === index && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            showFeedback(isCorrect, q.answer);
+        }
+
+        function showFeedback(isCorrect, correctIndex) {
+            const feedback = document.getElementById('feedback');
+            const q = quizState.questions[quizState.currentIndex];
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = 'Correct ! Bravo !';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `Incorrect ! La bonne reponse etait : ${q.options[correctIndex]}`;
+            }
+            
+            feedback.style.display = 'block';
+            
+            setTimeout(() => {
+                quizState.currentIndex++;
+                if (quizState.currentIndex < quizState.questions.length) {
+                    displayQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            showScreen('results-screen');
+            
+            const total = quizState.questions.length;
+            const score = quizState.score;
+            const percentage = Math.round((score / total) * 100);
+            
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-total').textContent = total;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            let emoji, message;
+            if (percentage === 100) {
+                emoji = '🏆';
+                message = 'PARFAIT ! Vous etes un champion !';
+            } else if (percentage >= 80) {
+                emoji = '🌟';
+                message = 'Excellent ! Tres bon score !';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Bien joue ! Continuez comme ca !';
+            } else if (percentage >= 40) {
+                emoji = '📚';
+                message = 'Pas mal, mais vous pouvez faire mieux !';
+            } else {
+                emoji = '💪';
+                message = 'Continuez a reviser, vous progresserez !';
+            }
+            
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-message').textContent = message;
+            
+            if (quizState.errors.length > 0) {
+                document.getElementById('show-errors-btn').style.display = 'block';
+            } else {
+                document.getElementById('show-errors-btn').style.display = 'none';
+            }
+        }
+
+        async function saveScore() {
+            const name = document.getElementById('player-name').value.trim();
+            if (!name) {
+                alert('Veuillez entrer votre nom !');
+                return;
+            }
+            
+            const response = await fetch('/api/scores', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: name,
+                    score: quizState.score,
+                    total: quizState.questions.length,
+                    category: quizState.selectedCategory === 'all' ? 'Toutes' : quizState.selectedCategory
+                })
+            });
+            
+            const result = await response.json();
+            if (result.success) {
+                alert(result.rank ? `Score enregistre ! Rang: ${result.rank}` : 'Score enregistre !');
+                showLeaderboard();
+            }
+        }
+
+        function showErrors() {
+            showScreen('errors-screen');
+            const list = document.getElementById('errors-list');
+            list.innerHTML = '';
+            
+            quizState.errors.forEach((error, i) => {
+                list.innerHTML += `
+                    <div class="error-card">
+                        <div class="error-question">${i + 1}. ${error.question}</div>
+                        <div class="error-answer">
+                            <span class="your-answer">Votre reponse: ${error.yourAnswer}</span>
+                            <span class="correct-answer">Bonne reponse: ${error.correctAnswer}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function showLeaderboard() {
+            showScreen('leaderboard-screen');
+            
+            const response = await fetch('/api/leaderboard');
+            const scores = await response.json();
+            const tbody = document.getElementById('leaderboard-body');
+            
+            if (scores.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Aucun score enregistre</td></tr>';
+                return;
+            }
+            
+            const medals = ['🥇', '🥈', '🥉'];
+            tbody.innerHTML = scores.map((s, i) => `
+                <tr>
+                    <td class="rank-${i + 1}">${medals[i] || (i + 1)}</td>
+                    <td>${s.name}</td>
+                    <td>${s.score}/${s.total}</td>
+                    <td>${s.percentage}%</td>
+                    <td>${s.category}</td>
+                </tr>
+            `).join('');
+        }
+
+        let addQuestionState = {
+            correctAnswer: 0,
+            difficulty: 'moyen'
+        };
+
+        async function showAddQuestion() {
+            showScreen('add-question-screen');
+            
+            const response = await fetch('/api/categories');
+            const categories = await response.json();
+            const select = document.getElementById('new-category');
+            
+            select.innerHTML = '<option value="">Choisir une categorie existante...</option>';
+            categories.forEach(cat => {
+                select.innerHTML += `<option value="${cat.name}">${cat.name} (${cat.count})</option>`;
+            });
+            
+            clearAddQuestionForm();
+        }
+
+        function selectCorrectAnswer(index) {
+            document.querySelectorAll('.answer-select').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-answer="${index}"]`).classList.add('selected');
+            addQuestionState.correctAnswer = index;
+        }
+
+        function selectDifficulty(level) {
+            document.querySelectorAll('.difficulty-select').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-difficulty="${level}"]`).classList.add('selected');
+            addQuestionState.difficulty = level;
+        }
+
+        function clearAddQuestionForm() {
+            document.getElementById('new-question').value = '';
+            document.getElementById('new-category').value = '';
+            document.getElementById('new-category-custom').value = '';
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`option-${i}`).value = '';
+            }
+            selectCorrectAnswer(0);
+            selectDifficulty('moyen');
+            document.getElementById('add-feedback').style.display = 'none';
+        }
+
+        async function submitQuestion() {
+            const question = document.getElementById('new-question').value.trim();
+            const categorySelect = document.getElementById('new-category').value;
+            const categoryCustom = document.getElementById('new-category-custom').value.trim();
+            const category = categoryCustom || categorySelect;
+            
+            const options = [];
+            for (let i = 0; i < 4; i++) {
+                const opt = document.getElementById(`option-${i}`).value.trim();
+                options.push(opt);
+            }
+            
+            const feedback = document.getElementById('add-feedback');
+            
+            if (!category) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Veuillez choisir ou creer une categorie !';
+                feedback.style.display = 'block';
+                return;
+            }
+            
+            if (!question) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Veuillez entrer une question !';
+                feedback.style.display = 'block';
+                return;
+            }
+            
+            if (options.some(opt => !opt)) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Veuillez remplir les 4 options !';
+                feedback.style.display = 'block';
+                return;
+            }
+            
+            const response = await fetch('/api/questions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    question: question,
+                    options: options,
+                    answer: addQuestionState.correctAnswer,
+                    category: category,
+                    difficulty: addQuestionState.difficulty
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = 'Question ajoutee avec succes !';
+                feedback.style.display = 'block';
+                
+                setTimeout(() => {
+                    clearAddQuestionForm();
+                    showAddQuestion();
+                }, 1500);
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = result.error || 'Erreur lors de l\'ajout';
+                feedback.style.display = 'block';
+            }
+        }
+
+        fetchCategories();
+    </script>
+</body>
+</html>
